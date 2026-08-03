@@ -93,7 +93,7 @@ function App() {
               }}
             >
               <option value="">All departments</option>
-              {stats?.byDepartment.map(d => (
+              {stats?.byDepartment?.map(d => (
                 <option key={d.department} value={d.department}>{d.department}</option>
               ))}
             </select>
