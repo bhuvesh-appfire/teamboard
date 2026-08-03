@@ -67,6 +67,30 @@ test('GET /api/members lists the seeded active members', async () => {
   assert.ok(members.length > 0, 'seed data is present');
 });
 
+test('GET /api/members?department=Engineering returns only that department', async () => {
+  const res = await call('GET', '/api/members?department=Engineering');
+  assert.equal(res.status, 200);
+  const members = (res.json as { members: { name: string; department: string }[] }).members;
+  assert.equal(members.length, 1);
+  assert.equal(members[0].name, 'Alice Chen');
+  assert.equal(members[0].department, 'Engineering');
+});
+
+test('GET /api/members?department=NotARealDepartment returns an empty list', async () => {
+  const res = await call('GET', '/api/members?department=NotARealDepartment');
+  assert.equal(res.status, 200);
+  const members = (res.json as { members: unknown[] }).members;
+  assert.ok(Array.isArray(members));
+  assert.equal(members.length, 0);
+});
+
+test('GET /api/members with no department query returns the full seeded list', async () => {
+  const res = await call('GET', '/api/members');
+  assert.equal(res.status, 200);
+  const members = (res.json as { members: unknown[] }).members;
+  assert.equal(members.length, 8);
+});
+
 test('POST /api/members rejects an invalid department with 400', async () => {
   // RED until TM-105 lands department validation. The API currently accepts
   // any department string and returns 201, so this assertion fails on main.
