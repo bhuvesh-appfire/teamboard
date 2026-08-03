@@ -17,6 +17,14 @@ const router: Router = Router();
 
 router.get('/', (req: Request, res: Response): void => {
   const db = getDb();
+  const { department } = req.query;
+  if (typeof department === 'string' && department.length > 0) {
+    const rows = db.prepare(
+      'SELECT * FROM members WHERE is_active = 1 AND department = ? ORDER BY name ASC'
+    ).all(department) as unknown as MemberRow[];
+    res.json({ members: rows });
+    return;
+  }
   const rows = db.prepare(
     'SELECT * FROM members WHERE is_active = 1 ORDER BY name ASC'
   ).all() as unknown as MemberRow[];
