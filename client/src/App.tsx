@@ -25,9 +25,10 @@ function App() {
   const [startDate, setStartDate] = useState('');
   const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
+  const [selectedDepartment, setSelectedDepartment] = useState('');
 
-  async function loadMembers(): Promise<void> {
-    const res = await fetch('/api/members');
+  async function loadMembers(dept: string = selectedDepartment): Promise<void> {
+    const res = await fetch(dept ? `/api/members?department=${encodeURIComponent(dept)}` : '/api/members');
     const data = await res.json();
     setMembers(data.members);
   }
@@ -84,6 +85,18 @@ function App() {
         <main>
           <div className="toolbar">
             <h2>Team Members ({members.length})</h2>
+            <select
+              value={selectedDepartment}
+              onChange={e => {
+                setSelectedDepartment(e.target.value);
+                loadMembers(e.target.value);
+              }}
+            >
+              <option value="">All departments</option>
+              {stats?.byDepartment.map(d => (
+                <option key={d.department} value={d.department}>{d.department}</option>
+              ))}
+            </select>
             <button onClick={() => setShowForm(!showForm)}>
               {showForm ? 'Cancel' : '+ Add Member'}
             </button>
