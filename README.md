@@ -1,5 +1,8 @@
 # TeamBoard
 
+TeamBoard is a lightweight internal web app for maintaining a directory of team members and departments.
+It combines a TypeScript/Express + SQLite API with a React/Vite client for HR lookups, department stats, and CSV reporting.
+
 Internal team directory for managing team member profiles, departments, and HR reporting.
 
 ## Tech stack
